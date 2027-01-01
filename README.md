@@ -8,6 +8,8 @@ A small Windows app for changing the two Roblox arrow cursors. Preview either PN
 
 ![RobloxCursorChange in English](docs/en.png)
 
+Roblox updates very frequently, which causes your custom cursors to disappear; that’s why I’ve prepared a program that handles this for you.
+
 ## Build and run
 
 On Windows with .NET Framework 4.8, download the source ZIP, extract it and double-click `build.cmd`. Run `bin\RobloxCursorChange.exe`. The build uses the Windows .NET Framework C# compiler and requires no external packages.
@@ -36,6 +38,8 @@ RobloxCursorChange is an independent project and is not affiliated with Roblox.
 **Автор — Skebobinka625/Lyasya_coolest_cat**
 
 ![Интерфейс на русском](docs/ru.png)
+
+Роблокс очень часто обновляется, из за чего ваши смененные курсоры пропадают, поэтому я подготовил программу которая делает это дело за вас
 
 Для сборки на Windows с .NET Framework 4.8 распакуйте архив исходников и запустите `build.cmd`. Программа появится в `bin\RobloxCursorChange.exe`.
 
