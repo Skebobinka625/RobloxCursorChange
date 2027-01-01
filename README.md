@@ -33,6 +33,14 @@ English is the default. Choose **Settings → Русский** to switch languag
 
 RobloxCursorChange is an independent project and is not affiliated with Roblox.
 
+## Similar projects
+
+I developed RobloxCursorChange independently. Other projects didn’t inspire it. I discovered these similar projects on GitHub only after building the app.
+
+- [pattada28958/roblox-cursor-changer](https://github.com/pattada28958/roblox-cursor-changer)
+- [RealZ9R/RobloxAutoCursorChanger](https://github.com/RealZ9R/RobloxAutoCursorChanger)
+- [szimione/RobloxCursorChanger](https://github.com/szimione/RobloxCursorChanger)
+
 ## Русская инструкция
 
 **Автор — Skebobinka625/Lyasya_coolest_cat**
@@ -50,3 +58,10 @@ RobloxCursorChange is an independent project and is not affiliated with Roblox.
 
 Кнопка **Очистить** сбрасывает выбор. Кнопка **Отменить замену** восстанавливает файлы до последней операции. Для каждой версии хранится одна резервная копия. После обновления Roblox замену может потребоваться повторить.
 
+## Похожие проекты
+
+Я разработал RobloxCursorChange самостоятельно, не вдохновляясь чужими проектами. Уже после создания программы я узнал, что на GitHub есть похожие решения.
+
+- [pattada28958/roblox-cursor-changer](https://github.com/pattada28958/roblox-cursor-changer)
+- [RealZ9R/RobloxAutoCursorChanger](https://github.com/RealZ9R/RobloxAutoCursorChanger)
+- [szimione/RobloxCursorChanger](https://github.com/szimione/RobloxCursorChanger)
