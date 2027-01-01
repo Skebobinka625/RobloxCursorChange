@@ -321,7 +321,10 @@ partial class Corner : Form
         c.AllowDrop = true;
         c.DragEnter += (s, e) =>
         {
-            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            e.Effect = DragDropEffects.None;
+            var paths = e.Data.GetData(DataFormats.FileDrop) as string[];
+            if (paths != null && paths.Length > 0 && (name == null || paths.Length == 1) &&
+                paths.All(IsPngPath))
                 e.Effect = DragDropEffects.Copy;
         };
         c.DragDrop += (s, e) => Safe(() => Add((string[])e.Data.GetData(DataFormats.FileDrop), name));
@@ -332,17 +335,38 @@ partial class Corner : Form
                                               Multiselect = name == null }) if (dlg.ShowDialog(this) == DialogResult.OK)
             Add(dlg.FileNames, name);
     }
+    static bool IsPngPath(string path)
+    {
+        return String.Equals(Path.GetExtension(path), ".png", StringComparison.OrdinalIgnoreCase)
+               && File.Exists(path);
+    }
+
+    static readonly byte[] PngSignature = { 137, 80, 78, 71, 13, 10, 26, 10 };
+
     static byte[] Read(string path)
     {
-        if (!String.Equals(Path.GetExtension(path), ".png", StringComparison.OrdinalIgnoreCase) ||
-            new FileInfo(path).Length > 16777216)
-            throw new Exception(T("Choose a PNG up to 16 MB.", "Выбери PNG до 16 МБ."));
+        string error = T("Only valid PNG files are supported.", "Поддерживаются только файлы PNG.");
+        if (!IsPngPath(path))
+            throw new InvalidDataException(error);
+        if (new FileInfo(path).Length > 16777216)
+            throw new InvalidDataException(T("Choose a PNG up to 16 MB.", "Выбери PNG до 16 МБ."));
+
         var bytes = File.ReadAllBytes(path);
-        using (var m = new MemoryStream(bytes)) using (
-            var img = Image.FromStream(
-                m, true, true)) if (img.RawFormat.Guid !=
-                                    ImageFormat.Png.Guid) throw new Exception(T("This file is not a PNG.",
-                                                                                "Файл не в формате PNG."));
+        if (!bytes.Take(PngSignature.Length).SequenceEqual(PngSignature))
+            throw new InvalidDataException(error);
+        try
+        {
+            using (var stream = new MemoryStream(bytes))
+            using (var image = Image.FromStream(stream, true, true))
+            {
+                if (image.RawFormat.Guid != ImageFormat.Png.Guid)
+                    throw new InvalidDataException(error);
+            }
+        }
+        catch (ArgumentException ex)
+        {
+            throw new InvalidDataException(error, ex);
+        }
         return bytes;
     }
     void Add(string[] files, string name)
@@ -452,3 +476,4 @@ partial class Corner : Form
         Application.Run(new Corner());
     }
 }
+
